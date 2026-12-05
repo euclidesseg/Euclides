@@ -109,7 +109,7 @@
   --mx: 50vw; 
   --my: 50vh;
   --torch-radius: 250px; /* Ajusta el tamaño del brillo */
-  --dot-bright: var(--color-brand-golden-200); /* Usamos tu paleta o el verde #00ff9d */
+  --dot-bright: var(--color-brand-golden-200); 
 }
 
 
