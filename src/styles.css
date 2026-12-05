@@ -106,8 +106,8 @@
 
 :root{
   /* Valores por defecto para el efecto torch */
-  --mx: 10vw; 
-  --my: 13vh;
+  --mx: 70vw; 
+  --my: 30vh;
   --torch-radius: 250px; /* Ajusta el tamaño del brillo */
   --dot-bright: var(--color-brand-golden-200); 
 }
