@@ -106,8 +106,8 @@
 
 :root{
   /* Valores por defecto para el efecto torch */
-  --mx: 50vw; 
-  --my: 50vh;
+  --mx: 10vw; 
+  --my: 13vh;
   --torch-radius: 250px; /* Ajusta el tamaño del brillo */
   --dot-bright: var(--color-brand-golden-200); 
 }
@@ -161,7 +161,7 @@ app-root {
 .ep-body__dots-torch {
   background-image: radial-gradient(circle, var(--dot-bright) 1.4px, transparent 1.8px);
   background-size: 25px 25px; /* ¡CORREGIDO! Igual que la capa base */
-  opacity: 0; /* Oculto por defecto, se activa con la clase */
+  opacity: 1; /* Oculto por defecto, se activa con la clase */
   
   -webkit-mask-image: radial-gradient(circle var(--torch-radius) at var(--mx) var(--my), #000 0%, #000000a6 35%, #0000 75%);
   mask-image: radial-gradient(circle var(--torch-radius) at var(--mx) var(--my), #000 0%, #000000a6 35%, #0000 75%);
