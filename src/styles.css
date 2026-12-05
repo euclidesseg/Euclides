@@ -104,7 +104,13 @@
 }
 */
 
-
+:root{
+  /* Valores por defecto para el efecto torch */
+  --mx: 50vw; 
+  --my: 50vh;
+  --torch-radius: 250px; /* Ajusta el tamaño del brillo */
+  --dot-bright: var(--color-brand-golden-200); /* Usamos tu paleta o el verde #00ff9d */
+}
 
 
 html,
@@ -151,6 +157,22 @@ app-root {
     radial-gradient(circle, var(--color-brand-steel-300) 1.4px, transparent 1.8px);
   background-size: 25px 25px;
   opacity: .6;
+}
+.ep-body__dots-torch {
+  background-image: radial-gradient(circle, var(--dot-bright) 1.4px, transparent 1.8px);
+  background-size: 25px 25px; /* ¡CORREGIDO! Igual que la capa base */
+  opacity: 0; /* Oculto por defecto, se activa con la clase */
+  
+  -webkit-mask-image: radial-gradient(circle var(--torch-radius) at var(--mx) var(--my), #000 0%, #000000a6 35%, #0000 75%);
+  mask-image: radial-gradient(circle var(--torch-radius) at var(--mx) var(--my), #000 0%, #000000a6 35%, #0000 75%);
+  
+  transition: opacity .3s ease;
+  will-change: mask-image;
+}
+
+/* Clase para activar el efecto cuando el mouse entra */
+.ep-body__dots-torch.is-active {
+  opacity: .95;
 }
 
 .ep-body__bignette {
@@ -203,4 +225,8 @@ body.sidebar-open {
 
 body.sidebar-open::-webkit-scrollbar {
   display: none;
+}
+
+@media screen and (width < 600px){
+    .ep-body__dots-torch { display: none; }
 }
